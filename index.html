@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goodwill Hostel – Atoizu, Nagaland</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #FAF8F4; color: #1a1a18; line-height: 1.7; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── CSS VARIABLES ─── */
+    :root {
+      --coral:    #D85A30;
+      --coral-lt: #FAECE7;
+      --coral-dk: #993C1D;
+      --teal:     #1D9E75;
+      --teal-lt:  #E1F5EE;
+      --cream:    #FAF8F4;
+      --ink:      #1a1a18;
+      --muted:    #6b6b65;
+      --border:   rgba(0,0,0,0.10);
+      --card-bg:  #FFFFFF;
+      --ff-serif: 'Playfair Display', serif;
+      --ff-sans:  'DM Sans', sans-serif;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--ff-serif); font-size: 22px; letter-spacing: 0.5px; }
+    .nav-logo span { color: var(--coral); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 14px; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--coral); color: #fff;
+      border: none; padding: 9px 22px;
+      border-radius: 8px; font-size: 14px; font-weight: 500;
+      cursor: pointer; font-family: var(--ff-sans);
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--coral-dk); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 90vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, #FAECE7 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, #E1F5EE 0%, transparent 55%),
+        var(--cream);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D85A30' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--coral-lt); color: var(--coral-dk);
+      border: 1px solid rgba(216,90,48,0.25);
+      font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 99px; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--ff-serif);
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.1; font-weight: 700;
+      max-width: 700px; margin-bottom: 1.25rem;
+    }
+    .hero h1 .accent { color: var(--coral); }
+    .hero-sub {
+      font-size: 17px; color: var(--muted);
+      max-width: 460px; margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--coral); color: #fff;
+      border: none; padding: 14px 32px;
+      border-radius: 10px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: var(--ff-sans);
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--coral-dk); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--border); padding: 14px 32px;
+      border-radius: 10px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: var(--ff-sans);
+      transition: border-color .2s, transform .15s;
+    }
+    .btn-ghost:hover { border-color: var(--coral); color: var(--coral); transform: translateY(-1px); }
+
+    /* ─── STATS ─── */
+    .stats {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 0;
+    }
+    .stat {
+      text-align: center; padding: 1.75rem 3rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: var(--ff-serif); font-size: 32px; color: var(--coral); font-weight: 700; }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 500; color: var(--coral);
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--ff-serif); font-size: 36px;
+      font-weight: 700; line-height: 1.2; margin-bottom: 0.75rem;
+    }
+    .section-sub { font-size: 16px; color: var(--muted); margin-bottom: 2.5rem; }
+    .full-bleed { background: var(--card-bg); }
+
+    /* ─── GALLERY ─── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 12px;
+    }
+    .gallery-card {
+      border-radius: 12px; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; font-size: 14px; font-weight: 500;
+      cursor: default; transition: transform .2s;
+    }
+    .gallery-card:hover { transform: scale(1.02); }
+    .gallery-card .g-icon { font-size: 32px; }
+    .gc1 { background: #FAECE7; color: #993C1D; }
+    .gc2 { background: var(--teal-lt); color: #085041; }
+    .gc3 { background: #E6F1FB; color: #0C447C; }
+    .gc4 { background: #FAEEDA; color: #633806; }
+    .gc5 { background: #EEEDFE; color: #3C3489; }
+    .gc6 { background: #EAF3DE; color: #27500A; }
+    /* ── EDIT TIP: Replace each .gallery-card div with an <img> tag like:
+       <div class="gallery-card"><img src="your-photo.jpg" alt="Dorm room" style="width:100%;height:100%;object-fit:cover;border-radius:12px;"/></div>
+    ── */
+
+    /* ─── AMENITIES TAGS ─── */
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.25rem; }
+    .tag {
+      font-size: 13px; padding: 6px 14px;
+      border-radius: 99px; border: 1px solid;
+    }
+    .tag-coral { background: var(--coral-lt); color: var(--coral-dk); border-color: rgba(216,90,48,0.2); }
+    .tag-teal  { background: var(--teal-lt);  color: #085041;        border-color: rgba(29,158,117,0.2); }
+    .tag-blue  { background: #E6F1FB; color: #0C447C; border-color: rgba(55,138,221,0.2); }
+
+    /* ─── REVIEWS ─── */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      transition: box-shadow .2s;
+    }
+    .review-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+    .stars { color: var(--coral); font-size: 15px; margin-bottom: 10px; }
+    .review-text { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 500; flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 14px; font-weight: 500; }
+    .reviewer-meta { font-size: 12px; color: var(--muted); }
+
+    /* ─── LOCATION ─── */
+    .location-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+    }
+    .map-placeholder {
+      background: var(--teal-lt); display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; min-height: 300px; padding: 2rem;
+      font-size: 15px; color: #085041; text-align: center;
+    }
+    .map-placeholder .big-pin { font-size: 48px; }
+    .map-placeholder a {
+      margin-top: 8px; font-size: 13px; font-weight: 500;
+      color: var(--teal); background: #fff;
+      padding: 8px 18px; border-radius: 8px;
+      border: 1px solid rgba(29,158,117,0.3);
+      transition: background .2s;
+    }
+    .map-placeholder a:hover { background: var(--teal-lt); }
+    .location-info { padding: 2rem; }
+    .location-info h3 { font-family: var(--ff-serif); font-size: 22px; margin-bottom: 1.5rem; }
+    .info-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 1.25rem; }
+    .info-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--coral-lt); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+    .info-title { font-size: 14px; font-weight: 500; }
+    .info-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+
+    /* ─── BOOKING ─── */
+    .booking-wrap { max-width: 640px; margin: 0 auto; }
+    .booking-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.5rem;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 11px 14px; font-size: 14px;
+      background: var(--cream); color: var(--ink);
+      font-family: var(--ff-sans); outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--coral); }
+    .form-group textarea { resize: none; height: 90px; }
+    .submit-btn {
+      width: 100%; background: var(--coral); color: #fff;
+      border: none; padding: 15px;
+      border-radius: 10px; font-size: 16px; font-weight: 500;
+      cursor: pointer; font-family: var(--ff-sans);
+      margin-top: 8px; transition: background .2s, transform .15s;
+    }
+    .submit-btn:hover { background: var(--coral-dk); transform: translateY(-1px); }
+    .success-msg {
+      display: none; text-align: center;
+      padding: 1rem; margin-top: 1rem;
+      background: var(--teal-lt); color: #085041;
+      border-radius: 10px; font-size: 15px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.7);
+      text-align: center; padding: 2.5rem 2rem;
+    }
+    footer .footer-logo { font-family: var(--ff-serif); font-size: 24px; color: #fff; margin-bottom: 0.5rem; }
+    footer .footer-logo span { color: var(--coral); }
+    footer p { font-size: 13px; line-height: 1.8; }
+    footer a { color: rgba(255,255,255,0.5); transition: color .2s; }
+    footer a:hover { color: #fff; }
+
+    /* ─── DIVIDER ─── */
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .location-box { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .stat { padding: 1.25rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════╗
+       ║         NAVIGATION           ║
+       ╚══════════════════════════════╝ -->
+  <nav>
+    <div class="nav-logo">GOOD<span>WILL</span></div>
+    <div class="nav-links">
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+      <a href="#booking">Book</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  </nav>
+
+  <!-- ╔══════════════════════════════╗
+       ║            HERO              ║
+       ╚══════════════════════════════╝ -->
+  <section class="hero">
+    <div class="hero-badge">📍 Atoizu, Nagaland</div>
+    <!-- EDIT: Change the heading text below -->
+    <h1>Your home in the<br><span class="accent">heart of Nagaland</span></h1>
+    <!-- EDIT: Change the subtitle below -->
+    <p class="hero-sub">Affordable, comfortable stays at Khelhoshe Polytechnic. Where backpackers and wanderers find their tribe.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a Bed</button>
+      <button class="btn-ghost" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">Explore Hostel</button>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗
+       ║            STATS             ║
+       ╚══════════════════════════════╝
+       EDIT: Change the numbers and labels below -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy guests</div></div>
+    <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Average rating</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Reception open</div></div>
+    <div class="stat"><div class="stat-num">₹400</div><div class="stat-label">From per night</div></div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ╔══════════════════════════════╗
+       ║           GALLERY            ║
+       ╚══════════════════════════════╝ -->
+  <div id="gallery" class="full-bleed">
+    <div class="section">
+      <div class="section-label">Gallery</div>
+      <div class="section-title">Life at Goodwill</div>
+      <p class="section-sub">Simple. Cozy. Adventurous. Just like the Northeast.</p>
+
+      <!-- EDIT: Replace each emoji card with a real photo like:
+           <div class="gallery-card"><img src="dorm.jpg" alt="Dorm room" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" /></div> -->
+      <div class="gallery-grid">
+        <div class="gallery-card gc1"><span class="g-icon">🛏️</span><span>Dormitory</span></div>
+        <div class="gallery-card gc2"><span class="g-icon">🌿</span><span>Garden Area</span></div>
+        <div class="gallery-card gc3"><span class="g-icon">🪵</span><span>Common Room</span></div>
+        <div class="gallery-card gc4"><span class="g-icon">🍜</span><span>Dining Space</span></div>
+        <div class="gallery-card gc5"><span class="g-icon">⛰️</span><span>Views</span></div>
+        <div class="gallery-card gc6"><span class="g-icon">🚿</span><span>Bathrooms</span></div>
+      </div>
+
+      <!-- EDIT: Add or remove amenity tags below -->
+      <div class="tags">
+        <span class="tag tag-coral">Dorm beds</span>
+        <span class="tag tag-teal">Free WiFi</span>
+        <span class="tag tag-blue">Lockers</span>
+        <span class="tag tag-coral">Hot showers</span>
+        <span class="tag tag-teal">Common kitchen</span>
+        <span class="tag tag-blue">24/7 reception</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ╔══════════════════════════════╗
+       ║           REVIEWS            ║
+       ╚══════════════════════════════╝ -->
+  <div id="reviews">
+    <div class="section">
+      <div class="section-label">Reviews</div>
+      <div class="section-title">What guests say</div>
+      <p class="section-sub">Real stories from real backpackers.</p>
+
+      <!-- EDIT: Add more review-card blocks to add more reviews -->
+      <div class="reviews-grid">
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <!-- EDIT: Change review text -->
+          <p class="review-text">"Woke up to misty hills and a warm cup of tea. The staff treated us like family. Best hostel experience in Nagaland!"</p>
+          <div class="reviewer">
+            <!-- EDIT: Change initials, name, and location -->
+            <div class="avatar" style="background:#FAECE7; color:#993C1D;">AR</div>
+            <div>
+              <div class="reviewer-name">Arjun R.</div>
+              <div class="reviewer-meta">Delhi · Nov 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Super affordable. The location near the polytechnic is quiet and peaceful. Met amazing fellow travelers here."</p>
+          <div class="reviewer">
+            <div class="avatar" style="background:#E1F5EE; color:#085041;">PK</div>
+            <div>
+              <div class="reviewer-name">Priya K.</div>
+              <div class="reviewer-meta">Bangalore · Dec 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p class="review-text">"Great place to base yourself while exploring Atoizu. Clean dorms, reliable WiFi, and the owners are super helpful with trekking info."</p>
+          <div class="reviewer">
+            <div class="avatar" style="background:#E6F1FB; color:#0C447C;">MT</div>
+            <div>
+              <div class="reviewer-name">Mike T.</div>
+              <div class="reviewer-meta">UK · Jan 2025</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ╔══════════════════════════════╗
+       ║           LOCATION           ║
+       ╚══════════════════════════════╝ -->
+  <div id="location" class="full-bleed">
+    <div class="section">
+      <div class="section-label">Location</div>
+      <div class="section-title">Find us in Atoizu</div>
+      <p class="section-sub">Nestled in the hills of Nagaland, close to everything you need.</p>
+
+      <div class="location-box">
+        <div class="map-placeholder">
+          <span class="big-pin">📍</span>
+          <strong>Goodwill Hostel</strong>
+          <span style="font-size:14px;">Khelhoshe Polytechnic, Atoizu</span>
+          <!-- EDIT: Replace # with your actual Google Maps link -->
+          <a href="https://maps.google.com/?q=Khelhoshe+Polytechnic+Atoizu+Nagaland" target="_blank">Open in Google Maps →</a>
+        </div>
+
+        <div class="location-info">
+          <h3>Getting here</h3>
+
+          <div class="info-row">
+            <div class="info-icon">🏫</div>
+            <div>
+              <!-- EDIT: Update address if needed -->
+              <div class="info-title">Address</div>
+              <div class="info-desc">Goodwill Hostel, Khelhoshe Polytechnic,<br>Atoizu, Nagaland – 797107</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon">🚌</div>
+            <div>
+              <div class="info-title">By Bus</div>
+              <div class="info-desc">Regular buses from Dimapur & Kohima to Atoizu town center</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon">🚗</div>
+            <div>
+              <div class="info-title">By Taxi / Sumo</div>
+              <div class="info-desc">Shared sumos from Dimapur (~4 hrs) and Kohima (~3 hrs)</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div>
+              <!-- EDIT: Replace with your real phone and email -->
+              <div class="info-title">Contact</div>
+              <div class="info-desc">+91 XXXXX XXXXX<br>goodwillhostel@gmail.com</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ╔══════════════════════════════╗
+       ║       BOOKING / CONTACT      ║
+       ╚══════════════════════════════╝ -->
+  <div id="booking">
+    <div class="section">
+      <div class="section-label">Book a Stay</div>
+      <div class="section-title">Reserve your spot</div>
+      <p class="section-sub">Fill in the form and we'll confirm within 24 hours on WhatsApp.</p>
+
+      <div class="booking-wrap">
+        <div class="booking-card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" placeholder="Your name" id="f-name" />
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" id="f-phone" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Check-in date</label>
+              <input type="date" id="f-checkin" />
+            </div>
+            <div class="form-group">
+              <label>Check-out date</label>
+              <input type="date" id="f-checkout" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Number of guests</label>
+              <!-- EDIT: Add or remove options as needed -->
+              <select id="f-guests">
+                <option>1 guest</option>
+                <option>2 guests</option>
+                <option>3 guests</option>
+                <option>4+ guests</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Room type</label>
+              <!-- EDIT: Change room types and prices below -->
+              <select id="f-room">
+                <option>Dorm bed – ₹400/night</option>
+                <option>Private room – ₹900/night</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>Message (optional)</label>
+            <textarea placeholder="Any special requests or questions?" id="f-msg"></textarea>
+          </div>
+
+          <button class="submit-btn" onclick="handleBooking()">Confirm Booking Request</button>
+          <div class="success-msg" id="success-msg">
+            Your request has been sent! We'll get back to you on WhatsApp within 24 hours. 🎒
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════╗
+       ║            FOOTER            ║
+       ╚══════════════════════════════╝ -->
+  <footer>
+    <div class="footer-logo">GOOD<span>WILL</span> HOSTEL</div>
+    <!-- EDIT: Update address, phone, and email below -->
+    <p>Khelhoshe Polytechnic, Atoizu, Nagaland – 797107</p>
+    <p style="margin-top:6px;">
+      <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a> ·
+      <a href="mailto:goodwillhostel@gmail.com">goodwillhostel@gmail.com</a>
+    </p>
+    <p style="margin-top: 1rem; font-size: 12px; opacity: 0.4;">© 2025 Goodwill Hostel. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function handleBooking() {
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      if (!name || !phone) {
+        alert('Please enter your name and phone number.');
+        return;
+      }
+      const msg = document.getElementById('success-msg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 6000);
+    }
+  </script>
+
+</body>
+</html>
